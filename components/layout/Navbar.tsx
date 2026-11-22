@@ -21,10 +21,18 @@ export function Navbar({ searchIndex }: { searchIndex: SearchItem[] }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    // Hysteresis: separate on/off thresholds so hovering right around the
+    // boundary doesn't rapidly toggle the transition (visible as flicker).
+    const SCROLL_ON = 24;
+    const SCROLL_OFF = 12;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const y = window.scrollY;
+      setIsScrolled((prev) =>
+        prev ? y > SCROLL_OFF : y > SCROLL_ON,
+      );
     };
     window.addEventListener("scroll", handleScroll);
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -53,8 +61,8 @@ export function Navbar({ searchIndex }: { searchIndex: SearchItem[] }) {
 
   return (
     <>
-      <header 
-        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+      <header
+        className={`sticky top-0 z-40 w-full border-b border-transparent transition-all duration-300 ${
           isScrolled ? "navbar-scrolled py-3" : "bg-transparent py-5"
         }`}
       >
