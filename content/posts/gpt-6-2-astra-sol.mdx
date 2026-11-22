@@ -1,0 +1,44 @@
+---
+title: "OpenAI 发布 GPT-6.2 Astra 与 Sol：高低两档，价格下调、token 更省"
+date: "2026-11-17"
+summary: "OpenAI 于 11 月 17 日推出 GPT-6.2 Astra 与 Sol：前者面向专业与科学任务，后者面向日常与多步 Agent 流程。Astra 输入/输出价格较 GPT-6 Astra 下调 20%，官方基准显示多项能力提升且输出 token 更少。"
+category: "AI 资讯"
+tags: ["OpenAI", "GPT-6.2", "大模型", "基准测试"]
+coverImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1200"
+---
+
+11 月 17 日，OpenAI 发布 **GPT-6.2 Astra** 与 **GPT-6.2 Sol** 两款模型。前者定位高难度专业、科学与技术工作，覆盖文档表格、代码、Web/3D 前端等任务；后者面向日常事务与多步骤 Agent 工作流，OpenAI 称许多员工已把它作为默认模型。
+
+## 价格：高端档下调 20%
+
+API 定价（每百万 token）：
+
+| 模型 | 输入 | 缓存输入 | 输出 |
+| --- | --- | --- | --- |
+| GPT-6.2 Astra | $8 | $0.40 | $40 |
+| GPT-6.2 Sol | $2 | $0.10 | $10 |
+
+Astra 的输入与输出价格较 GPT-6 Astra **下调 20%**，缓存输入降价 **60%**；Sol 则维持 GPT-6.1 Sol 的价格不变。对重度用户来说，"缓存输入便宜六成"可能比模型分数提升更直接影响账单。
+
+## 官方基准：分数涨了，token 反而少了
+
+OpenAI 列出的关键数字包括：
+
+- **Agents' Last Exam**：Astra 较 GPT-6 Astra 提升 5.2 分，成本不到其三分之一；较 Claude Fable 5.2 提升 5.5 分，成本仅约 5%（对方数据未包含 9 个使用备用模型的任务）。
+- **Terminal-Bench-Science 0.1**：Astra 提升 9 个百分点，成本不到前代三分之一。
+- **GDPval v2**：Astra 领先受测模型，较 GPT-6 Astra 提升 6.2 个百分点，同时输出 token 减少 22%。
+- **FrontierCode 2.0**：Sol 与 Astra 仅差 0.5 分，成本约为后者的五分之一。
+
+这些均为**厂商自报结果**，测试条件与对比口径由 OpenAI 设定。第三方复现和独立榜单需要再等一段时间。
+
+## 两档策略的意义
+
+把模型拆成"高难度专业档 + 日常便宜档"，本质上是把**成本结构**交还给使用者：难任务才调用贵的模型，常规任务让便宜档跑。配合输出 token 下降，OpenAI 的逻辑很清楚——在订阅额度固定的前提下，让用户"用同样钱做更多事"。
+
+对企业采购来说，Sol 的存在可能比 Astra 的榜单成绩更有价值：大规模 Agent 流程对单次成本极度敏感，五分之一价格、只差半分，是很难忽视的选择。
+
+### 参考来源
+
+- [OpenAI 官方：Introducing GPT-6.2 Astra and Sol](https://openai.com/index/introducing-gpt-6-2-astra-sol)
+- [AI News Bites：OpenAI introduces GPT-6.2 Astra and Sol](https://ainewsbites.com/openai-gpt-6-2-astra-sol/)
+- [AI News Bites：11 月 17 日综合报道](https://ainewsbites.com/ai-news-2026-11-17)

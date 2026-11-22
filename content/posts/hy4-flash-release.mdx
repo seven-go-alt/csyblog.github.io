@@ -1,0 +1,35 @@
+---
+title: "腾讯 Hy4 flash 发布：12B 激活、1M 上下文，WorkIndex 单任务成本仅为 Hy4 的 1/20"
+date: "2026-11-17"
+summary: "腾讯发布 Hy4 flash：224B 总参数（含 64B Engram）、12B 激活、1M 上下文，解码速度超过 150 tok/s。据官方披露，其在 WorkIndex 职场基准上的单任务成本约为 Hy4 的 1/20。"
+category: "AI 资讯"
+tags: ["腾讯", "混元", "Hy4 flash", "推理成本"]
+coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200"
+---
+
+11 月 17 日，腾讯通过 PR Newswire 发布 **Hy4 flash**，主打"高速、低成本的日常工作流部署"。模型采用 MoE 架构，**总参数 224B（其中 64B 为 Engram 参数）、每 token 激活 12B**，支持多模态输入，上下文最高 **100 万 token**。
+
+## 速度与价格是关键词
+
+官方数据称，Hy4 flash 的解码速度**超过 150 tok/s**，KV cache 占用约为 Hy4 的六分之一。价格方面，每百万 token 输入约 **0.07 美元（约 0.5 元人民币）**、输出约 **0.28 美元（约 2 元人民币）**、缓存命中约 0.003 美元。11 月 30 日前 API 还提供半价优惠。
+
+在 WorkIndex 职场基准上，官方称 RL 后平均输出长度下降 50%，**单任务成本约为 Hy4 Preview 的 1/13、Hy4 的 1/20、DeepSeek-V4.1-Flash-1017 的 1/8**（按 Max 档价格计算）。
+
+## 盲测结果：便宜之外，体验也跟上了
+
+更值得注意的是体验数据。腾讯组织了一次内部盲测：**85 名 WorkBuddy 用户、259 个任务、27 个类别**，结果显示 Hy4 flash 的满意度接近 Claude Haiku 5.5，同时是参与测试模型中**最便宜、最快**的一个。
+
+这类内部盲测当然不能完全代表外部真实场景，但它至少说明了一件事：在"够用"的日常任务上，低价模型的能力差距已经可以缩小到让多数用户不在意的程度。
+
+## 对开发者的实际意义
+
+把 Hy4 flash 放到本周的发布潮里看，它和 Qwen4-Max、GPT-6.2 Sol 走的是同一条路：**不再追求全能旗舰，而是把某一档场景做透——够好的能力 + 足够低的成本**。
+
+对需要跑高频 Agent 循环、批量文档处理或长上下文应用的团队来说，每百万输入 0.5 元、解码 150 tok/s 的组合，可能会直接改变架构选型：过去需要精心优化 prompt 压 token 的地方，现在也许可以更宽松一些。
+
+### 参考来源
+
+- [PR Newswire：Tencent Launches Hy4 flash](https://www.prnewswire.com/news-releases/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows-302941875.html)
+- [AI News Bites：Tencent launches Hy4 flash](https://ainewsbites.com/tencent-launches-hy4-flash-ai-model/)
+- [腾讯研究院 AI 速递（2026-11-17）](https://www.x-techcon.com/article/209841.html)
+- [每日经济新闻 / 网易：腾讯混元 Hy4 flash 发布](https://www.163.com/dy/article/LBTSLB6Q0512B07B.html)
