@@ -1,0 +1,37 @@
+---
+title: "OpenAI 称其模型重写了 AMD 旗舰 GPU 电路代码：PPA 提升最高 14%，部分改动已流片"
+date: "2026-11-22"
+summary: "据 OpenAI 发布的数据，其模型重写 AMD 旗舰 GPU IP 的 SystemVerilog RTL 代码，PPA 最高提升 14%，把约一年的设计进度压缩到五个月内，部分改动已进入送厂制造的设计。需注意：所有数字均来自 OpenAI 单方发布。"
+category: "AI 资讯"
+tags: ["OpenAI", "AMD", "芯片设计", "AI for Science"]
+coverImage: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=1200"
+---
+
+据 11 月 22 日多方报道，OpenAI 公布了一项与 AMD 合作方向的成果：其模型重写了 **AMD 旗舰 GPU IP 的 SystemVerilog RTL 电路代码**，在"高度优化的基线"之上，PPA（功耗、性能、面积）**最高提升 14%**，相当于把约一年的设计进度压缩到**不到五个月**。
+
+## 流程：模型改写，工具验证
+
+公开的细节里有两条纪律值得注意：
+
+1. **每一次重写都用 Synopsys 工具验证行为等价**——模型不能改变电路的语义，只能改进实现；
+2. **部分改动已经进入送厂制造（tapeout）的设计**——不是停在演示环境里。
+
+这意味着验证链条是完整的：RTL 改写 → 形式化/仿真确认行为不变 → 进入真实流片流程。AI 参与芯片设计并不新鲜，但"改别人已经优化过的旗舰产品级代码"比"从零生成新模块"难度高得多。
+
+## 最大的保留：全部数字来自 OpenAI
+
+必须强调：**这些数字均出自 OpenAI 单方发布，AMD 没有发布任何对应数据**。基线"有多优化"、14% 提升的分母是什么、多少改动最终留在流片版本里，目前都无从独立核实。把它当成"方向性证据"而非"工程结论"更稳妥。
+
+## 为什么这件事重要
+
+即便打折来看，这件事也指向一个具体趋势：**AI 的价值正在从"生成内容"转向"在人类已优化的系统上继续优化"**。芯片设计恰好是最适合的场景之一——有精确的验证工具（EDA）、有明确的优化目标（PPA）、有巨大的经济激励。
+
+同一周还有一条相关线索：Architect Labs 声称用 AI 完成了基于 interaction nets 新指令集的通用 CPU 设计与验证（4.59 倍每瓦性能，同样是公司自报、未经流片）。两条消息一实一虚，但方向一致——**EDA 与 AI 的结合正在从辅助工具变成设计主体**。
+
+对芯片行业之外的人，这条新闻的启示是：凡是"改进项可以被机器严格验证"的领域（代码、芯片、材料），AI 迭代的速度优势都会被放大；反之，验证成本高的领域，AI 的增益会更慢显现。
+
+### 参考来源
+
+- [AIToolsRecap：OpenAI's models rewrote AMD circuit code](https://aitoolsrecap.com/Blog/openai-models-amd-chip-design)
+- [AIToolsRecap：AI News, 22 November 2026](https://aitoolsrecap.com/Blog/ai-news-november-22-2026)
+- [AI Breaking Wire：The AI Brief（Architect Labs Frostbite CPU）](https://aibreakingwire.com/news/the-ai-brief-anthropic-ipo-gao-chatbot-tests-signal-metr)

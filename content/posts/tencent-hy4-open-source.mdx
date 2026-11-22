@@ -1,0 +1,37 @@
+---
+title: "腾讯开源 7700 亿参数旗舰 Hy4：混元全系开放权重，首次支持电脑操作"
+date: "2026-11-20"
+summary: "腾讯混元于 11 月 20 日开源旗舰模型 Hy4：语言主干总参数 770B、每 token 激活 49B，支持文本、图像、视频理解与 1M 上下文，首次引入电脑操作能力，指令版、FP8 与 base 三个版本同步放出。"
+category: "AI 资讯"
+tags: ["腾讯", "混元", "开源", "Hy4"]
+coverImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1200"
+---
+
+11 月 20 日，腾讯混元正式开源旗舰模型 **Hy4** 的权重。语言主干采用 MoE 架构，**总参数 770B、每 token 激活约 49B**，每层 256 个专家激活 8 个；支持文本、图像、视频理解，上下文最长 **100 万 token**，内置一个 3.3B 参数的草稿模型用于推测解码加速。
+
+## 开源的内容与渠道
+
+此次同步放出三个版本：**Hy4（指令版）、Hy4-FP8（量化版）、Hy4 base（预训练基座）**，覆盖 GitHub、Hugging Face、ModelScope、GitCode 四个社区，采用腾讯自有许可证（商用前需核对条款）。官方还发布了 Hy4 System Card，披露安全评估方法与已知风险。
+
+至此，混元 Hy 系列的大语言模型——Hy3 preview、Hy3、Hy4 preview、Hy4、Hy4 flash——**已全部开放权重**。
+
+## 新能力：从"看图"到"操作电脑"
+
+Hy4 首次引入了**视觉理解与电脑操作（Computer Use）**能力：既能读图片细节、复杂图表和视频，也能操作命令行与 GUI，并针对 Blender、CAD 等专业软件以及前端与游戏开发（适配虚幻引擎）做了专项训练。官方自测中，Hy4 base 在 MMLU-Pro、SimpleQA 等基准上略高于 DeepSeek-V4-Pro-Base；同时官方也坦承，在研究级数学、长周期编程和高难度视觉问答上与顶级闭源模型仍有明显差距。
+
+## 与三天前的 Hy4 flash 连起来看
+
+11 月 17 日腾讯刚发布低价高速的 Hy4 flash，三天后开源 770B 旗舰——这个组合策略值得注意：
+
+1. **商用端用 flash 抢量**：低价格 + 高速度，服务高频、成本敏感的日常调用；
+2. **开源端用 Hy4 立生态**：770B 权重开放，让企业可以私有化部署能力上限更高的版本；
+3. **全系开放权重降低选型顾虑**：担心被单一厂商锁定的团队，现在可以在混元体系内完成从测试到部署的全流程。
+
+对开发者来说，本次最实际的收益是**本地部署一条龙成为可能**：权重、量化版本、基座模型、System Card 全部齐备，配合 11 月 20 日上线的 WorkBuddy Computer Use 公测（macOS/Windows），"模型操作电脑"这件事第一次有了开源权重 + 消费端产品的完整链路。
+
+### 参考来源
+
+- [腾讯新闻：腾讯混元 Hy4 正式开源，覆盖四大开源社区](https://news.qq.com/rain/a/20261120A08PI800)
+- [AI News Log：AI 日报 2026-11-21（源：智东西 / Hugging Face）](https://www.ainewslog.com/blog/grok-daily-2026-11-21-zh)
+- [AIToolsRecap：Tencent Hy4 flash weights on Hugging Face](https://aitoolsrecap.com/Blog/tencent-hy4-flash-open-weights)
+- [腾讯云技术百科：混元 Hy4](https://cloud.tencent.com/developer/techpedia/2748)
