@@ -14,11 +14,13 @@ import { useHydrated } from "@/lib/use-hydrated";
  *      (category: pick an "Announcements"-type category so only maintainers
  *      can open threads; everyone can still reply).
  *   4. Set NEXT_PUBLIC_GISCUS_REPO_ID and NEXT_PUBLIC_GISCUS_CATEGORY_ID
- *      (Vercel env vars and/or .env.local).
+ *      in the Vercel project (and .env.local for local preview), then redeploy.
  *
- * The component renders nothing until both env vars are present, so the
- * blog works fine before/without configuration.
+ * IMPORTANT: only enable the env vars after step 2 (app authorisation) is
+ * done, or the widget shows an "app not installed" error to every visitor.
+ * With the vars unset the component renders nothing, so the blog is unaffected.
  */
+
 export function GiscusComments() {
   const mounted = useHydrated();
   const { resolvedTheme } = useTheme();
