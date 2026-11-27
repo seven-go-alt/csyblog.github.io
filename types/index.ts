@@ -6,6 +6,8 @@ export interface PostFrontmatter {
   summary: string;
   featured?: boolean;
   coverImage?: string;
+  /** Drafts are hidden from builds; visible only in `next dev`. */
+  draft?: boolean;
 }
 
 export interface Post {

@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { getPostBySlug, getAllPosts } from "@/lib/posts";
 import { notFound } from "next/navigation";
 import { TableOfContents } from "@/components/blog/TableOfContents";
+import { GiscusComments } from "@/components/blog/GiscusComments";
 import { Tag } from "@/components/ui/Tag";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { postJsonLd, serializeJsonLd } from "@/lib/seo";
@@ -23,10 +24,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return { title: "文章未找到" };
 
   const description = post.frontmatter.summary || `在 CSY Blog 阅读《${post.frontmatter.title}》。`;
-  const images = post.frontmatter.coverImage
-    ? [{ url: post.frontmatter.coverImage, alt: post.frontmatter.title }]
-    : undefined;
 
+  // No explicit `images` here: the colocated opengraph-image.tsx generates a
+  // per-post share card (title/date/summary) and supplies og:image/twitter:image.
   return {
     title: post.frontmatter.title,
     description,
@@ -39,13 +39,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       publishedTime: post.frontmatter.date,
       tags: post.frontmatter.tags,
       authors: ["CSY"],
-      images,
     },
     twitter: {
       card: "summary_large_image",
       title: post.frontmatter.title,
       description,
-      images: post.frontmatter.coverImage ? [post.frontmatter.coverImage] : undefined,
     },
   };
 }
@@ -118,7 +116,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <article className="prose dark:prose-invert prose-blue max-w-none mdx-content w-full prose-headings:scroll-mt-24">
                 <PostContent />
               </article>
-              
+
+              <GiscusComments />
+
               <div className="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {prevPost ? (
                   <Link href={`/blog/${prevPost.slug}`} className="group p-6 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition-all bg-white dark:bg-[#111] flex flex-col items-start text-left">

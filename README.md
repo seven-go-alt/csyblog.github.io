@@ -49,7 +49,8 @@ coverImage: "https://images.unsplash.com/photo-xxx?auto=format&fit=crop&q=80&w=1
 | `summary` | 是 | 摘要，缺失时列表会截断正文 |
 | `category` | 是 | 分类，决定卡片配色（未知分类自动取色） |
 | `tags` | 否 | 标签，用于 `/blog?tag=` 筛选 |
-| `coverImage` | 否 | 封面与分享图；缺失时用渐变占位 |
+| `coverImage` | 否 | 文章头图；分享图由 `opengraph-image.tsx` 按标题/日期/摘要自动生成 |
+| `draft` | 否 | `true` 时仅本地 `next dev` 可见，生产构建中完全隐藏（含列表、RSS、sitemap、搜索） |
 
 正文里的 `##` / `###` 会自动进右侧目录，并生成与 `rehype-slug` 一致的锚点。
 
@@ -64,13 +65,26 @@ lib/            posts（读取 MDX）、seo（JSON-LD）、toc、site（站点 U
 
 ## 环境变量
 
-只有一个可选变量：
+均为可选，未设置时对应功能自动关闭：
 
 ```bash
 NEXT_PUBLIC_BASE_URL=https://your-domain.com   # 自定义域名时设置
+NEXT_PUBLIC_GISCUS_REPO_ID=...                # 评论区：见下方接入步骤
+NEXT_PUBLIC_GISCUS_CATEGORY_ID=...
 ```
 
-未设置时，Vercel 构建会自动使用 `VERCEL_PROJECT_PRODUCTION_URL`，本地回退到 `http://localhost:3000`。
+未设置 `NEXT_PUBLIC_BASE_URL` 时，Vercel 构建会自动使用 `VERCEL_PROJECT_PRODUCTION_URL`，本地回退到 `http://localhost:3000`。
+
+### 启用评论（giscus）
+
+评论区基于 GitHub Discussions，零后端。一次性配置：
+
+1. 在仓库 Settings → General → Features 勾选 **Discussions**；
+2. 安装 [giscus app](https://github.com/apps/giscus) 并授权本仓库；
+3. 在 [giscus.app](https://giscus.app) 填写仓库名，选 **Announcements** 类目（只有维护者能开帖，所有人可回复），复制 `data-repo-id` 与 `data-category-id`；
+4. 把两个值填入 Vercel 项目环境变量（本地复制到 `.env.local`），重新部署即可生效。
+
+未配置这两个变量时，文章页不渲染评论区，其余功能不受影响。
 
 ## 部署
 
@@ -80,5 +94,6 @@ NEXT_PUBLIC_BASE_URL=https://your-domain.com   # 自定义域名时设置
 
 - 文章列表 / 标签筛选 / 目录 / 阅读进度
 - `⌘K` 搜索（构建期索引，客户端过滤）
-- RSS（`/feed.xml`）、sitemap、robots、JSON-LD、OG 图
+- RSS（`/feed.xml`）、sitemap、robots、JSON-LD、每篇文章独立生成的 OG 分享图
+- 草稿模式（`draft: true`）、可选的 giscus 评论区
 - 深色模式、响应式图片
