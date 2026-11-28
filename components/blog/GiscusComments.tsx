@@ -13,13 +13,20 @@ import { useHydrated } from "@/lib/use-hydrated";
  *   3. Get the values at https://giscus.app — repoId and categoryId
  *      (category: pick an "Announcements"-type category so only maintainers
  *      can open threads; everyone can still reply).
- *   4. Set NEXT_PUBLIC_GISCUS_REPO_ID and NEXT_PUBLIC_GISCUS_CATEGORY_ID
- *      in the Vercel project (and .env.local for local preview), then redeploy.
+ *   4. Done — the IDs are committed below as defaults (they are public
+ *      identifiers; giscus.app sends them to every browser anyway).
+ *      NEXT_PUBLIC_GISCUS_REPO_ID / NEXT_PUBLIC_GISCUS_CATEGORY_ID can
+ *      still override them if the comments ever move to another repo.
  *
- * IMPORTANT: only enable the env vars after step 2 (app authorisation) is
- * done, or the widget shows an "app not installed" error to every visitor.
- * With the vars unset the component renders nothing, so the blog is unaffected.
+ * IMPORTANT: these defaults assume the giscus app is authorised on the
+ * repository (steps 1–2). If Discussions or the app is ever removed,
+ * delete the DEFAULT_* values below (or the component) to turn the
+ * comment section off.
  */
+
+// Public identifiers (giscus.app sends them to the browser anyway).
+const DEFAULT_REPO_ID = "R_kgDONXx0uA";
+const DEFAULT_CATEGORY_ID = "DIC_kwDONXx0uM4DMGzZ";
 
 export function GiscusComments() {
   const mounted = useHydrated();
@@ -27,8 +34,9 @@ export function GiscusComments() {
   const containerRef = useRef<HTMLDivElement>(null);
   const postedRef = useRef(false);
 
-  const repoId = process.env.NEXT_PUBLIC_GISCUS_REPO_ID;
-  const categoryId = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID;
+  const repoId = process.env.NEXT_PUBLIC_GISCUS_REPO_ID || DEFAULT_REPO_ID;
+  const categoryId =
+    process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID || DEFAULT_CATEGORY_ID;
 
   useEffect(() => {
     if (!mounted || !repoId || !categoryId || !containerRef.current) return;
